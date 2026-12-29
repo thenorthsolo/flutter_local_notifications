@@ -399,24 +399,12 @@ class AndroidNotificationDetails {
   final Int32List? additionalFlags;
 
   /// Specifies flags to add to the intent that opens the app when the
-  /// notification is tapped, or when an action with
-  /// [AndroidNotificationAction.showsUserInterface] set to `true` is tapped.
+  /// notification, or an action that shows the user interface, is tapped.
   ///
-  /// The flags are added to the app's launch intent, which already has
-  /// `FLAG_ACTIVITY_NEW_TASK` set. When this is `null`, the launch intent is
-  /// left unchanged. For a list of values, refer to the constants prefixed
-  /// with "FLAG_ACTIVITY_" (without the quotes) at https://developer.android.com/reference/android/content/Intent#constants_1.
-  ///
-  /// For example, if another activity, such as a camera or a third-party SDK
-  /// screen, is open on top of the Flutter activity when the notification is
-  /// tapped, Android starts a new instance of the Flutter activity by default.
-  /// Passing `FLAG_ACTIVITY_CLEAR_TOP` (`0x04000000`) and
-  /// `FLAG_ACTIVITY_SINGLE_TOP` (`0x20000000`) closes the activities above the
-  /// existing Flutter activity and delivers the tap to it instead:
-  ///
-  /// ```dart
-  /// launchIntentFlags: Int32List.fromList(<int>[0x04000000, 0x20000000]),
-  /// ```
+  /// For a list of values, refer to the constants prefixed with "FLAG_ACTIVITY_" (without the quotes) at https://developer.android.com/reference/android/content/Intent#constants_1.
+  /// For example, use `0x04000000` (`FLAG_ACTIVITY_CLEAR_TOP`) and `0x20000000`
+  /// (`FLAG_ACTIVITY_SINGLE_TOP`) to return to the running app instead of
+  /// starting it again when another activity is on top of it.
   final Int32List? launchIntentFlags;
 
   /// Specify a list of actions associated with this notifications.
